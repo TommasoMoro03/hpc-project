@@ -1,0 +1,11 @@
+# compiled programs
+baseline/generate_ic
+baseline/nbody_direct_serial
+*.o
+
+# particle data (initial conditions and snapshots)
+*.bin
+
+# system files
+.DS_Store
+.Rhistory
