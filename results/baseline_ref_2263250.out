@@ -1,0 +1,42 @@
+## node
+epyc001.hpc.rd.areasciencepark.it
+Model name:                           AMD EPYC 7H12 64-Core Processor
+L3 cache:                             512 MiB (32 instances)
+NUMA node(s):                         8
+## build
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+rm -f nbody_direct_serial generate_ic *.o *.bin
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -o nbody_direct_serial nbody_direct_serial.c -lm
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -o generate_ic generate_ic.c -lm
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+## energy check (energy every 10 steps)
+# serial direct N-body DKD baseline
+# arithmetic_dtype=double binary_storage=float32 format=nbody-f32-v1
+# N=10000 nsteps=100 dt=0.0001 eps=0.050000000000000003 G=1 mass=1
+# step time kinetic potential total rel_energy_drift
+0 0 14781846.088864649 -28882051.247242659 -14100205.158378011 0
+10 0.001 14765683.803015627 -28865890.083897863 -14100206.280882236 7.9609070392410099e-08
+20 0.002 14748119.797407228 -28848325.772641849 -14100205.97523462 5.7932249955388044e-08
+30 0.0030000000000000001 14730903.742496585 -28831109.337256566 -14100205.59475998 3.0948625548304733e-08
+40 0.0040000000000000001 14713979.275514362 -28814185.57355867 -14100206.298044307 8.0826220876972693e-08
+50 0.0050000000000000001 14696242.758805618 -28796447.905219611 -14100205.146413993 8.4849953535651548e-10
+60 0.0060000000000000001 14677350.837161107 -28777555.276609346 -14100204.439448239 5.0987185169200299e-08
+70 0.0070000000000000001 14657968.641365705 -28758173.904206775 -14100205.26284107 7.4086198237397154e-09
+80 0.0080000000000000002 14638626.558181457 -28738831.388409056 -14100204.830227599 2.3272740246108526e-08
+90 0.0090000000000000011 14618623.439330192 -28718827.766502805 -14100204.327172613 5.8949879700894412e-08
+100 0.01 14596078.114091102 -28696282.468767498 -14100204.354676396 5.6999285182988096e-08
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=8.0826220876972693e-08 tolerance=0.001 status=OK
+## timing: 5 runs, energy only at start and end
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=5.6999285182988096e-08 tolerance=0.001 status=OK
+run 54.646 s
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=5.6999285182988096e-08 tolerance=0.001 status=OK
+run 54.757 s
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=5.6999285182988096e-08 tolerance=0.001 status=OK
+run 54.594 s
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=5.6999285182988096e-08 tolerance=0.001 status=OK
+run 54.638 s
+# final: N=10000 steps=100 arithmetic_dtype=double max_relative_energy_drift=5.6999285182988096e-08 tolerance=0.001 status=OK
+run 54.624 s
