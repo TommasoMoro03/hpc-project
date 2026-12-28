@@ -1,0 +1,31 @@
+epyc005.hpc.rd.areasciencepark.it
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+rm -f nbody_direct_serial generate_ic *.o *.bin
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -o nbody_direct_serial nbody_direct_serial.c -lm
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -o generate_ic generate_ic.c -lm
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/baseline'
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/src'
+rm -f nbody_serial *.o
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/src'
+make: Entering directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/src'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -o nbody_serial nbody_serial.c -lm
+make: Leaving directory '/orfeo/cephfs/home/dssc/tommasomoro03/hpc-project/src'
+## same result as the baseline?
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.067353 force=10.854620 update=0.000909 energy=0.211820 ns_per_pair=5.4279
+final states identical
+## timing: 5 runs
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.037380 force=10.825397 update=0.000856 energy=0.211122 ns_per_pair=5.4132
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.012654 force=10.800990 update=0.000871 energy=0.210782 ns_per_pair=5.4010
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.036465 force=10.824952 update=0.000875 energy=0.210633 ns_per_pair=5.4130
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.028041 force=10.817399 update=0.000827 energy=0.209810 ns_per_pair=5.4092
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=11.017420 force=10.804230 update=0.000870 energy=0.212316 ns_per_pair=5.4027
