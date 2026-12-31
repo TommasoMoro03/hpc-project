@@ -1,0 +1,41 @@
+## flags: -O3 -march=native
+epyc004.hpc.rd.areasciencepark.it
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+  -march=                     		znver2
+make: Entering directory '/tmp/tmp.Yqs8IrIUEZ/src'
+rm -f nbody_serial *.o
+make: Leaving directory '/tmp/tmp.Yqs8IrIUEZ/src'
+make: Entering directory '/tmp/tmp.Yqs8IrIUEZ/src'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O3 -march=native -Wall -Wextra -Wpedantic -fopt-info-vec-all=vec.txt -o nbody_serial nbody_serial.c -lm
+make: Leaving directory '/tmp/tmp.Yqs8IrIUEZ/src'
+## vectorised loops (whole file)
+nbody_serial.c:270:11: optimized: basic block part vectorized using 32 byte vectors
+nbody_serial.c:514:18: optimized: loop vectorized using 32 byte vectors
+nbody_serial.c:564:18: optimized: loop vectorized using 16 byte vectors
+nbody_serial.c:564:18: optimized: loop vectorized using 32 byte vectors
+nbody_serial.c:588:18: optimized: loop vectorized using 16 byte vectors
+nbody_serial.c:588:18: optimized: loop vectorized using 32 byte vectors
+## force kernel (lines 498-542): why loops were not vectorised
+nbody_serial.c:524:22: missed: couldn't vectorize loop
+nbody_serial.c:524:22: missed: outer-loop already vectorized.
+## divisions and square roots in the binary (pd = vector, sd = scalar)
+      1 vdivpd
+      4 vdivsd
+      1 vsqrtpd
+      2 vsqrtsd
+## final state against the baseline (N=2000)
+# final: N=2000 steps=20 arithmetic_dtype=double max_relative_energy_drift=1.102365802938442e-08 tolerance=0.001 status=OK
+# final: N=2000 steps=20 arithmetic_dtype=double max_relative_energy_drift=1.102365802938442e-08 tolerance=0.001 status=OK
+# timing: loop=0.119580 force=0.111132 update=0.000059 energy=0.008386 ns_per_pair=1.3898
+identical
+## timing: 5 runs
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=2.920547 force=2.710961 update=0.000383 energy=0.209201 ns_per_pair=1.3556
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=2.921037 force=2.711071 update=0.000384 energy=0.209578 ns_per_pair=1.3557
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=2.921376 force=2.711230 update=0.000388 energy=0.209756 ns_per_pair=1.3558
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=2.916306 force=2.706449 update=0.000384 energy=0.209470 ns_per_pair=1.3534
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=2.917547 force=2.707182 update=0.000383 energy=0.209979 ns_per_pair=1.3537

@@ -520,21 +520,19 @@ static void compute_accelerations_naive (size_t  n,          // number of partic
       dtype        ayi = (dtype) 0.0;
       dtype        azi = (dtype) 0.0;
 
+      // j == i adds zero because eps > 0; skipping it would block vectorisation
       for (j = 0u; j < n; ++j)
         {
-          if (j != i)
-            {
-              const dtype  dx   = x[j] - xi;
-              const dtype  dy   = y[j] - yi;
-              const dtype  dz   = z[j] - zi;
-              const dtype  r2   = dx * dx + dy * dy + dz * dz + eps2;
-              const dtype  invr = (dtype) 1.0 / dtype_sqrt (r2);
-              const dtype  s    = g * mass * invr * invr * invr;
+          const dtype  dx   = x[j] - xi;
+          const dtype  dy   = y[j] - yi;
+          const dtype  dz   = z[j] - zi;
+          const dtype  r2   = dx * dx + dy * dy + dz * dz + eps2;
+          const dtype  invr = (dtype) 1.0 / dtype_sqrt (r2);
+          const dtype  s    = g * mass * invr * invr * invr;
 
-              axi += dx * s;
-              ayi += dy * s;
-              azi += dz * s;
-            }
+          axi += dx * s;
+          ayi += dy * s;
+          azi += dz * s;
         }
 
       ax[i] = axi;
@@ -838,8 +836,8 @@ int main (int argc, char **argv)
     }
   if (!(dt > (dtype) 0.0))
     die ("--dt must be positive");
-  if (!(eps >= (dtype) 0.0))
-    die ("--eps must be non-negative");
+  if (!(eps * eps > (dtype) 0.0))
+    die ("--eps must be positive");
   if (!(g > (dtype) 0.0))
     die ("--G must be positive");
   if (!(mass > (dtype) 0.0))

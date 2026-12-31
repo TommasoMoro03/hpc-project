@@ -27,7 +27,7 @@ hostname
 gcc --version | head -1
 gcc $FLAGS -Q --help=target | grep -E '^ +-march='
 
-make -s -C baseline clean generate_ic CC=gcc
+make -s -C baseline clean all CC=gcc
 make -C src clean
 make -C src CC=gcc CFLAGS="$FLAGS -Wall -Wextra -Wpedantic -fopt-info-vec-all=vec.txt"
 ./baseline/generate_ic --model 0 --n $N --seed 42 --output ic.bin
@@ -44,6 +44,13 @@ awk -F: -v f="$FIRST" -v l="$LAST" '$2 >= f && $2 <= l && /missed:/' src/vec.txt
 # scalar vs vector instructions in the binary
 echo "## divisions and square roots in the binary (pd = vector, sd = scalar)"
 objdump -d src/nbody_serial | grep -oE "\bv?(div|sqrt)[ps]d\b" | sort | uniq -c
+
+echo "## final state against the baseline (N=2000)"
+CHECK="--input ic_check.bin --nsteps $STEPS --dt 1e-4 --eps 0.05 --energy-every $STEPS --quiet"
+./baseline/generate_ic --model 0 --n 2000 --seed 42 --output ic_check.bin
+./baseline/nbody_direct_serial $CHECK --output final_baseline.bin
+./src/nbody_serial $CHECK --output final_src.bin
+cmp final_baseline.bin final_src.bin && echo "identical" || echo "different"
 
 echo "## timing: 5 runs"
 for r in 1 2 3 4 5; do
