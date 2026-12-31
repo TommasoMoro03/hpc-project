@@ -1,0 +1,35 @@
+## flags: -O3 -march=native
+epyc004.hpc.rd.areasciencepark.it
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+  -march=                     		znver2
+make: Entering directory '/tmp/tmp.rjnH6PxIqh/src'
+rm -f nbody_serial *.o
+make: Leaving directory '/tmp/tmp.rjnH6PxIqh/src'
+make: Entering directory '/tmp/tmp.rjnH6PxIqh/src'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O3 -march=native -Wall -Wextra -Wpedantic -fopt-info-vec-all=vec.txt -o nbody_serial nbody_serial.c -lm
+make: Leaving directory '/tmp/tmp.rjnH6PxIqh/src'
+## vectorised loops (whole file)
+nbody_serial.c:270:11: optimized: basic block part vectorized using 32 byte vectors
+nbody_serial.c:566:18: optimized: loop vectorized using 16 byte vectors
+nbody_serial.c:566:18: optimized: loop vectorized using 32 byte vectors
+nbody_serial.c:590:18: optimized: loop vectorized using 16 byte vectors
+nbody_serial.c:590:18: optimized: loop vectorized using 32 byte vectors
+## force kernel (lines 498-544): why loops were not vectorised
+nbody_serial.c:514:18: missed: couldn't vectorize loop
+nbody_serial.c:514:18: missed: not vectorized: unsupported control flow in loop.
+nbody_serial.c:523:22: missed: couldn't vectorize loop
+nbody_serial.c:523:22: missed: not vectorized: unsupported control flow in loop.
+## divisions and square roots in the binary (pd = vector, sd = scalar)
+      4 vdivsd
+      2 vsqrtsd
+## timing: 5 runs
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.972192 force=10.762137 update=0.000400 energy=0.209651 ns_per_pair=5.3816
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.973634 force=10.763515 update=0.000415 energy=0.209700 ns_per_pair=5.3823
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.972836 force=10.762781 update=0.000401 energy=0.209650 ns_per_pair=5.3819
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.973073 force=10.763158 update=0.000406 energy=0.209505 ns_per_pair=5.3821
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.973427 force=10.763274 update=0.000401 energy=0.209747 ns_per_pair=5.3822

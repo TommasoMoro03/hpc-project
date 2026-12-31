@@ -1,0 +1,33 @@
+## flags: -O3
+epyc004.hpc.rd.areasciencepark.it
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+  -march=                     		x86-64
+make: Entering directory '/tmp/tmp.7K45CWBBDy/src'
+rm -f nbody_serial *.o
+make: Leaving directory '/tmp/tmp.7K45CWBBDy/src'
+make: Entering directory '/tmp/tmp.7K45CWBBDy/src'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O3 -Wall -Wextra -Wpedantic -fopt-info-vec-all=vec.txt -o nbody_serial nbody_serial.c -lm
+make: Leaving directory '/tmp/tmp.7K45CWBBDy/src'
+## vectorised loops (whole file)
+nbody_serial.c:270:11: optimized: basic block part vectorized using 16 byte vectors
+nbody_serial.c:566:18: optimized: loop vectorized using 16 byte vectors
+nbody_serial.c:590:18: optimized: loop vectorized using 16 byte vectors
+## force kernel (lines 498-544): why loops were not vectorised
+nbody_serial.c:514:18: missed: couldn't vectorize loop
+nbody_serial.c:514:18: missed: not vectorized: unsupported control flow in loop.
+nbody_serial.c:523:22: missed: couldn't vectorize loop
+nbody_serial.c:523:22: missed: not vectorized: unsupported control flow in loop.
+## divisions and square roots in the binary (pd = vector, sd = scalar)
+      4 divsd
+      2 sqrtsd
+## timing: 5 runs
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.973758 force=10.763614 update=0.000481 energy=0.209659 ns_per_pair=5.3823
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.971832 force=10.761703 update=0.000472 energy=0.209653 ns_per_pair=5.3814
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.970587 force=10.760505 update=0.000470 energy=0.209604 ns_per_pair=5.3808
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.969354 force=10.759389 update=0.000463 energy=0.209499 ns_per_pair=5.3802
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.970637 force=10.760513 update=0.000479 energy=0.209641 ns_per_pair=5.3808

@@ -1,0 +1,31 @@
+## flags: -O2
+epyc004.hpc.rd.areasciencepark.it
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+  -march=                     		x86-64
+make: Entering directory '/tmp/tmp.BYH1OYB8xW/src'
+rm -f nbody_serial *.o
+make: Leaving directory '/tmp/tmp.BYH1OYB8xW/src'
+make: Entering directory '/tmp/tmp.BYH1OYB8xW/src'
+gcc -std=c11  -DNBODY_USE_DOUBLE -O2 -Wall -Wextra -Wpedantic -fopt-info-vec-all=vec.txt -o nbody_serial nbody_serial.c -lm
+make: Leaving directory '/tmp/tmp.BYH1OYB8xW/src'
+## vectorised loops (whole file)
+nbody_serial.c:270:11: optimized: basic block part vectorized using 16 byte vectors
+## force kernel (lines 498-544): why loops were not vectorised
+nbody_serial.c:514:18: missed: couldn't vectorize loop
+nbody_serial.c:514:18: missed: not vectorized: unsupported control flow in loop.
+nbody_serial.c:523:22: missed: couldn't vectorize loop
+nbody_serial.c:523:22: missed: not vectorized: unsupported control flow in loop.
+## divisions and square roots in the binary (pd = vector, sd = scalar)
+      4 divsd
+      2 sqrtsd
+## timing: 5 runs
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.970971 force=10.760702 update=0.000740 energy=0.209525 ns_per_pair=5.3809
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.974693 force=10.764366 update=0.000749 energy=0.209574 ns_per_pair=5.3827
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.973084 force=10.762739 update=0.000747 energy=0.209594 ns_per_pair=5.3819
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.971260 force=10.760984 update=0.000746 energy=0.209521 ns_per_pair=5.3810
+# final: N=10000 steps=20 arithmetic_dtype=double max_relative_energy_drift=5.7932249955388044e-08 tolerance=0.001 status=OK
+# timing: loop=10.972459 force=10.762272 update=0.000748 energy=0.209436 ns_per_pair=5.3817

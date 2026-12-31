@@ -14,3 +14,18 @@ This document just serves to keep track of what I did for this project
 - **Result:** force 10.817 ± 0.012 s (median of 5), 98.1% of the loop, **5.41 ns per pair**. Drift/kick negligible.
 - Takeaway: only the force loop is worth optimising.
 - Output: `results/serial_timing_2263615.out`
+
+## 2026-12-31: Compiler flags
+- In the setup nothing changes, N=10000, 20 steps, all on the same node (epyc004). One job per flag set.
+- **Run:** `sbatch jobs/flags.sbatch "FLAGS"`
+
+| Flags | Force time (median of 5) | ns per pair | Force loop vectorised |
+|---|---|---|---|
+| `-O2` | 10.762 ± 0.001 s | 5.38 | no |
+| `-O3` | 10.761 ± 0.002 s | 5.38 | no |
+| `-O3 -march=native` (znver2) | 10.763 ± 0.001 s | 5.38 | no |
+
+- **Result (in short):** flags alone don't help. Note that gcc reports `unsupported control flow in loop`, and that's because of `if (j != i)`.
+- Considerations: `-std=c11` turns FMA off in gcc, even with `-march=native`; it needs `-ffp-contract=fast`.
+- Compile-only check: removing the `if`, or adding `-ffast-math`, gets the force loop vectorised (4 doubles), so for sure we will time that
+- Output: `results/flags_2281643.out`, `flags_2281644.out`, `flags_2281645.out`
